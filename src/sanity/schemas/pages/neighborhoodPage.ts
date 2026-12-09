@@ -1,7 +1,7 @@
 import { defineField, defineType, type Rule } from "sanity";
 
 /**
- * One document per neighborhood guide (/neighborhoods/<slug>). The 17 guides
+ * One document per neighborhood guide (/neighborhoods/<slug>). The guides
  * are a fixed set: each slug is a real route and is listed in code
  * (src/lib/neighborhoods.ts), so Studio hides create/duplicate/delete for this
  * type. Every field falls back to the code copy when left empty, so clearing a
@@ -25,6 +25,7 @@ export const neighborhoodPage = defineType({
     { name: "prices", title: "Prices" },
     { name: "newConstruction", title: "New construction" },
     { name: "local", title: "Schools, dining, tips" },
+    { name: "history", title: "History + changes" },
     { name: "faq", title: "FAQ + links" },
     { name: "photos", title: "Photos" },
   ],
@@ -110,6 +111,46 @@ export const neighborhoodPage = defineType({
     defineField({ name: "schools", title: "Schools", group: "local", ...stringList() }),
     defineField({ name: "dining", title: "Dining", description: 'Write "Restaurant – what it is" to show the name in bold.', group: "local", ...stringList() }),
     defineField({ name: "localTips", title: "Local tips", group: "local", ...stringList(400) }),
+
+    defineField({
+      name: "history",
+      title: "History timeline",
+      description: "Key moments in the area's history, oldest first. Leave empty to hide the section.",
+      type: "array",
+      group: "history",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "year", title: "Year or label", description: 'For example "1876" or "Today".', type: "string", validation: (r: Rule) => r.required().max(20) },
+            { name: "title", title: "Title", type: "string", validation: (r: Rule) => r.required().max(80) },
+            { name: "text", title: "Text", type: "text", rows: 3, validation: (r: Rule) => r.required().max(500) },
+          ],
+          preview: { select: { title: "title", subtitle: "year" } },
+        },
+      ],
+    }),
+    defineField({
+      name: "changes",
+      title: "What's changing",
+      description: "Developments, road projects and approvals, with a source link for each. Leave empty to hide the section.",
+      type: "array",
+      group: "history",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "name", title: "Project name", type: "string", validation: (r: Rule) => r.required().max(100) },
+            { name: "location", title: "Location", type: "string", validation: (r: Rule) => r.max(150) },
+            { name: "status", title: "Status", type: "text", rows: 3, validation: (r: Rule) => r.required().max(400) },
+            { name: "date", title: "Key date", description: 'For example "Approved Nov. 17, 2025".', type: "string", validation: (r: Rule) => r.max(60) },
+            { name: "sourceLabel", title: "Source name", description: 'For example "City of DeLand".', type: "string", validation: (r: Rule) => r.max(80) },
+            { name: "sourceUrl", title: "Source link", type: "url", validation: (r: Rule) => r.uri({ scheme: ["https", "http"] }) },
+          ],
+          preview: { select: { title: "name", subtitle: "date" } },
+        },
+      ],
+    }),
 
     defineField({
       name: "faq",

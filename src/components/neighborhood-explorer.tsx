@@ -25,6 +25,7 @@ const neighborhoodCoords: Record<string, [number, number]> = {
   "apopka": [-81.509457, 28.673111],
   "lake-mary": [-81.32207, 28.756392],
   "sanford": [-81.268032, 28.811727],
+  "deland": [-81.303115, 29.028322],
 };
 
 interface NeighborhoodData {

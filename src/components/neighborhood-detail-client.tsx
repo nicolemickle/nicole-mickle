@@ -593,6 +593,89 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
         </div>
       </section>
 
+      {/* History timeline (optional, from Studio > History + changes) */}
+      {n.history && n.history.length > 0 ? (
+        <section className="py-20 lg:py-32 border-t border-neutral-100">
+          <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+              <FadeIn className="lg:col-span-4">
+                <p className="text-[10px] tracking-[0.35em] uppercase text-neutral-400 mb-5">
+                  History
+                </p>
+                <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] text-charcoal">
+                  The story of {n.name}
+                </h2>
+              </FadeIn>
+              <div className="lg:col-span-7 lg:col-start-6">
+                <Stagger className="border-l border-warm-200">
+                  {n.history.map((h) => (
+                    <StaggerChild key={`${h.year}-${h.title}`} className="relative pl-8 lg:pl-10 pb-10 last:pb-0">
+                      <span aria-hidden className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full bg-forest" />
+                      <p className="text-[clamp(1.25rem,2vw,1.75rem)] font-[family-name:var(--font-playfair)] text-forest leading-none mb-3">
+                        {h.year}
+                      </p>
+                      <h3 className="text-[15px] font-medium text-charcoal mb-2">{h.title}</h3>
+                      <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8]">{h.text}</p>
+                    </StaggerChild>
+                  ))}
+                </Stagger>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* What's changing (optional, from Studio > History + changes) */}
+      {n.changes && n.changes.length > 0 ? (
+        <section className="py-20 lg:py-32 border-t border-neutral-100 bg-linen">
+          <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+              <FadeIn className="lg:col-span-4">
+                <p className="text-[10px] tracking-[0.35em] uppercase text-neutral-400 mb-5">
+                  Development
+                </p>
+                <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-6">
+                  What&apos;s changing in {n.name}
+                </h2>
+                <p className="text-[15px] text-neutral-500 leading-[1.8]">
+                  Approved and planned projects, with a link to the public record for each.
+                </p>
+              </FadeIn>
+              <div className="lg:col-span-7 lg:col-start-6">
+                <Stagger className="border border-neutral-200 bg-cream divide-y divide-warm-200">
+                  {n.changes.map((c) => (
+                    <StaggerChild key={c.name} className="p-8 lg:p-10">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-3">
+                        <h3 className="font-[family-name:var(--font-playfair)] text-[clamp(1.15rem,1.6vw,1.4rem)] text-charcoal leading-snug">
+                          {c.name}
+                        </h3>
+                        {c.date ? (
+                          <p className="text-[10px] tracking-[0.25em] uppercase text-forest">{c.date}</p>
+                        ) : null}
+                      </div>
+                      {c.location ? (
+                        <p className="text-[13px] text-neutral-400 mb-3">{c.location}</p>
+                      ) : null}
+                      <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8]">{c.status}</p>
+                      {c.sourceUrl ? (
+                        <a
+                          href={c.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block mt-4 text-[13px] text-forest underline underline-offset-4 decoration-forest/30 hover:decoration-forest"
+                        >
+                          Source: {c.sourceLabel || "public record"}
+                        </a>
+                      ) : null}
+                    </StaggerChild>
+                  ))}
+                </Stagger>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* FAQ — copy here must stay word-for-word identical to the FAQPage
           JSON-LD emitted by the route, which reads the same array. */}
       {content && content.faq.length > 0 ? (

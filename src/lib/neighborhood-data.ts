@@ -3,7 +3,12 @@ import "server-only";
 import { defineQuery } from "next-sanity";
 
 import { sanityFetch } from "@/sanity/live";
-import { neighborhoods as codeNeighborhoods, type Neighborhood } from "./neighborhoods";
+import {
+  neighborhoods as codeNeighborhoods,
+  type DevelopmentUpdate,
+  type HistoryEvent,
+  type Neighborhood,
+} from "./neighborhoods";
 import {
   neighborhoodPageContent,
   type NeighborhoodLink,
@@ -28,6 +33,8 @@ const neighborhoodPagesQuery = defineQuery(`*[_type == "neighborhoodPage" && def
   newConstruction{summary, builders, communities},
   h1Lead, h1Display, intro,
   faq[]{question, answer},
+  history[]{year, title, text},
+  changes[]{name, location, status, date, sourceLabel, sourceUrl},
   relatedLinks[]{href, label},
   "heroImageUrl": heroImage.asset->url,
   "galleryImages": gallery[]{ "src": asset->url, alt }
@@ -56,6 +63,8 @@ type SanityNeighborhood = {
   intro?: string | null;
   faq?: FaqEntry[] | null;
   relatedLinks?: NeighborhoodLink[] | null;
+  history?: Partial<HistoryEvent>[] | null;
+  changes?: Partial<DevelopmentUpdate>[] | null;
   heroImageUrl?: string | null;
   galleryImages?: { src?: string | null; alt?: string | null }[] | null;
 };
@@ -111,6 +120,25 @@ function mergeNeighborhood(code: Neighborhood, s: SanityNeighborhood | undefined
       disney: text(s.commute?.disney, code.commute.disney),
     },
     localTips: list(s.localTips, code.localTips),
+    history: list(
+      (s.history ?? [])
+        .filter((h) => h?.year?.trim() && h?.title?.trim() && h?.text?.trim())
+        .map((h) => ({ year: h.year!, title: h.title!, text: h.text! })),
+      code.history ?? [],
+    ),
+    changes: list(
+      (s.changes ?? [])
+        .filter((c) => c?.name?.trim() && c?.status?.trim())
+        .map((c) => ({
+          name: c.name!,
+          location: c.location ?? "",
+          status: c.status!,
+          date: c.date ?? "",
+          sourceLabel: c.sourceLabel ?? undefined,
+          sourceUrl: c.sourceUrl ?? undefined,
+        })),
+      code.changes ?? [],
+    ),
   };
 }
 

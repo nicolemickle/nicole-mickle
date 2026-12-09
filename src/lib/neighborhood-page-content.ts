@@ -258,6 +258,43 @@ export const neighborhoodPageContent: Record<string, NeighborhoodPageContent> = 
     ],
   },
 
+  deland: {
+    seoTitle: "Homes for Sale in DeLand, FL | Nicole Mickle",
+    metaDescription:
+      "Homes for sale in DeLand, FL with Nicole Mickle. Stetson University, a historic Main Street, new construction, prices, and what's being built.",
+    h1Lead: "Homes for Sale in",
+    h1Display: "DeLand, FL",
+    intro:
+      "Looking for homes for sale in DeLand, FL? You are looking at the Volusia County seat, home to Stetson University and an award-winning Main Street downtown, about an hour north of Orlando with SunRail service into the city. Historic neighborhoods sit a few minutes from new construction communities near I-4. Here is what you need to know before you buy.",
+    relatedLinks: [
+      { href: "/neighborhoods/sanford", label: "Homes for sale in Sanford" },
+      { href: "/neighborhoods/lake-mary", label: "Homes for sale in Lake Mary" },
+      { href: "/neighborhoods/winter-park", label: "Homes for sale in Winter Park" },
+    ],
+    faq: [
+      {
+        question: "How much does it cost to live in DeLand?",
+        answer:
+          "Most DeLand homes trade between about $300K and $700K. New construction townhomes start under $300K, with Canopy Preserve listed from about $280K in 2026. At the top, Lake Winnemissett waterfront estates pass $1M; one sold for $1.3M in September 2026, and others have listed above $2M.",
+      },
+      {
+        question: "How did DeLand get its name?",
+        answer:
+          "New York businessman Henry Addison DeLand came to the area in 1876 with a plan for a town built around education, culture, and citrus. Residents voted in December 1876 to name it DeLand. He founded DeLand Academy in 1883, which became Stetson University in 1889.",
+      },
+      {
+        question: "Can I commute from DeLand to Orlando?",
+        answer:
+          "Yes, with planning. SunRail began serving DeLand on August 12, 2024, from a station west of downtown, and the drive to downtown Orlando usually takes 45 to 60 minutes on I-4. Commutes to Disney, Lake Nona, or the airport run longer.",
+      },
+      {
+        question: "Which schools serve DeLand?",
+        answer:
+          "DeLand is served by Volusia County Schools, including DeLand High School and DeLand Middle School. Zoning varies by address and some new communities are assigned to different elementary schools, so confirm with Volusia County Schools before you write an offer.",
+      },
+    ],
+  },
+
   "lake-mary": {
     seoTitle: "Homes for Sale in Lake Mary, FL | Nicole Mickle",
     metaDescription:

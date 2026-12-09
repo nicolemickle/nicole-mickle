@@ -10,6 +10,23 @@ export interface NewConstruction {
   communities: string[];
 }
 
+export interface HistoryEvent {
+  /** Short label for the timeline marker, e.g. "1876" or "Today". */
+  year: string;
+  title: string;
+  text: string;
+}
+
+export interface DevelopmentUpdate {
+  name: string;
+  location: string;
+  status: string;
+  /** When the status was set, e.g. "Approved Nov. 17, 2025". */
+  date: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
+}
+
 export interface Neighborhood {
   slug: string;
   name: string;
@@ -35,6 +52,10 @@ export interface Neighborhood {
     disney: string;
   };
   localTips: string[];
+  /** Optional timeline section. Leave out to hide it. */
+  history?: HistoryEvent[];
+  /** Optional "What's changing" section. Leave out to hide it. */
+  changes?: DevelopmentUpdate[];
 }
 
 export const neighborhoods: Neighborhood[] = [
@@ -1334,6 +1355,171 @@ export const neighborhoods: Neighborhood[] = [
       "Sanford's Alive After 5 monthly street parties on First Street are the best way to sample multiple downtown restaurants in one evening",
       "Lake Monroe offers direct boating access to the St. Johns River system – the Sanford marina has public boat ramps",
       "The SunRail commuter train has a Sanford station providing car-free access to downtown Orlando",
+    ],
+  },
+  {
+    slug: "deland",
+    name: "DeLand",
+    searchUrl: "https://www.iorlandorealestate.com/deland/",
+    tagline: "A historic university town with its own downtown and a growing edge",
+    description:
+      "DeLand is a historic Central Florida city where small-town character, an established downtown, architectural heritage, and newer residential development come together. It grew as an independent city with its own university and civic life rather than around a master plan, which gives it a different feel from Winter Garden, Horizon West, or Lake Nona.",
+    lifestyleTags: ["Historic", "College Town", "Arts & Food", "Emerging Value"],
+    highlights: [
+      "Stetson University, founded in 1883 as DeLand Academy, gives the city a true university-town identity with historic campus architecture and arts programming",
+      "An award-winning historic downtown on Woodland Boulevard, with a mural walk that tells DeLand's history on its building walls",
+      "DeLand Municipal Airport and Skydive DeLand, known as the Skydiving Capital of the World, with continuous skydiving at the airport since 1959",
+      "SunRail's northernmost station, open since August 2024, for a train ride to downtown Orlando",
+    ],
+    priceRange: "$250K - $2M+",
+    lifestyle:
+      "Where historic charm meets a new chapter of growth. DeLand didn't grow up around a master-planned community. It developed as an independent city with its own downtown, its own university, historic neighborhoods, and a civic culture that has been in place for more than a century. Weekends here mean the restaurants and shops along Woodland Boulevard, a walk past the downtown murals, a Stetson game or performance, and skydivers drifting down over the airport. Newer communities are filling in near I-4 and along the city's edges, so you can choose between a restored older home near downtown or new construction a few minutes away.",
+    bestFor: [
+      "Buyers who want a real historic downtown and a college-town atmosphere",
+      "Relocators who value architecture, arts, and civic life over resort-style amenities",
+      "Buyers who want more home for the money than in Orange or Seminole County",
+      "55+ buyers considering Cresswind DeLand or Victoria Park",
+      "Buyers who want to live between Orlando and the Atlantic beaches",
+    ],
+    notIdealFor: [
+      "Daily commuters to south Orlando, Disney, or the airport",
+      "Buyers who want one master-planned community with its own town center – look at Lake Nona or Horizon West instead",
+      "Buyers who want an urban, high-rise lifestyle",
+    ],
+    priceSegments: [
+      {
+        label: "Entry",
+        range: "$250K - $400K",
+        description: "Townhomes, older single-family homes, and entry-level new construction such as Canopy Preserve and Andover Ridge.",
+      },
+      {
+        label: "Mid-Range",
+        range: "$400K - $700K",
+        description: "Victoria Park and The Reserve at Victoria, Cresswind DeLand 55+, newer builder homes, and restored historic homes near downtown.",
+      },
+      {
+        label: "Premium",
+        range: "$700K - $1.3M",
+        description: "Larger golf and lake-view homes, acreage properties, and homes near Lake Winnemissett.",
+      },
+      {
+        label: "Luxury",
+        range: "$1.3M - $2M+",
+        description: "Waterfront estates on Lake Winnemissett, a 173-acre lake east of downtown.",
+      },
+    ],
+    newConstruction: {
+      summary: "DeLand has an active new construction market, mostly near I-4, SR 472, and the southeast side of the city. Entry prices run well below Orange County, and the city has approved several new communities since late 2025. Location matters more than the builder here: some new neighborhoods sit closer to I-4 than to downtown, so drive the route to Woodland Boulevard before you choose.",
+      builders: ["Pulte Homes", "D.R. Horton", "Kolter Homes", "Maronda Homes", "Starlight Homes", "Dream Finders Homes"],
+      communities: [
+        "Canopy Preserve (Pulte) – single-family and townhomes near I-4, now selling",
+        "Cresswind DeLand (Kolter) – gated 55+ community, about 600 homes planned",
+        "Towns at Summit (D.R. Horton) – townhomes near I-4 and North Summit Avenue",
+        "Victoria Oaks (D.R. Horton) – between I-4 and downtown",
+        "Andover Ridge (Maronda Homes)",
+        "Oak Terrace (D.R. Horton) – 358 homes planned on the former Southridge Golf Course",
+      ],
+    },
+    schools: [
+      "DeLand High School",
+      "DeLand Middle School",
+      "Blue Lake Elementary",
+      "Freedom Elementary",
+      "Stetson University (private, founded 1883)",
+      "Daytona State College – DeLand campus",
+    ],
+    dining: [
+      "Cress – chef-driven, globally inspired fine dining downtown",
+      "Persimmon Hollow Brewing Co. – house-brewed beer in a historic downtown building",
+      "De La Vega – wine, tapas, and sangria",
+      "DeLand Fish House – seafood",
+    ],
+    commute: {
+      downtown: "45-60 minutes",
+      airport: "55-70 minutes",
+      disney: "60-75 minutes",
+    },
+    localTips: [
+      "Pick up MainStreet DeLand's Mural Walk guide and see the downtown murals on foot. Each one tells part of the city's history",
+      "The SunRail station is at 2491 Old New York Ave., west of downtown, so plan on a short drive to the platform",
+      "Watch skydivers land at Skydive DeLand and have breakfast at The Perfect Spot, which overlooks a landing area",
+      "Lake Winnemissett, east of downtown, is where most of DeLand's waterfront estates are",
+      "Ask whether a new community has a CDD. Some do and some advertise that they don't, and it changes your annual tax bill",
+      "Before you buy next to vacant land, check the City of DeLand's Development Activity page for rezonings and site plans in progress",
+    ],
+    history: [
+      {
+        year: "1876",
+        title: "Henry Addison DeLand",
+        text: "New York businessman Henry A. DeLand helped establish the town with a vision of a community built around education, culture, and citrus agriculture. Residents voted to name the settlement DeLand in December 1876.",
+      },
+      {
+        year: "1883",
+        title: "DeLand Academy opens",
+        text: "Henry DeLand founded DeLand Academy, Florida's first private college. It was renamed John B. Stetson University in 1889 after the hat maker became its major benefactor.",
+      },
+      {
+        year: "1959",
+        title: "Skydiving comes to the airport",
+        text: "Skydivers began jumping at DeLand's airport in 1959. Skydive DeLand opened in 1982 and made the city known worldwide as the Skydiving Capital of the World.",
+      },
+      {
+        year: "1997",
+        title: "A national Main Street award",
+        text: "Downtown DeLand received the Great American Main Street Award from the National Trust for Historic Preservation, the first in Florida. It won America's Main Street in 2017.",
+      },
+      {
+        year: "2024",
+        title: "SunRail reaches DeLand",
+        text: "SunRail's 12-mile northern extension opened on August 12, 2024, making DeLand the northern end of the commuter line.",
+      },
+      {
+        year: "Today",
+        title: "Preservation meets expansion",
+        text: "The city is balancing historic preservation with new housing, transportation improvements, redevelopment, and long-range growth planning.",
+      },
+    ],
+    changes: [
+      {
+        name: "Oak Terrace (formerly Beresford Reserve)",
+        location: "Former Southridge Golf Course, East Beresford Avenue",
+        status: "358 homes planned by D.R. Horton, with a 21-acre public park and trails. A community development district was approved; the state must approve an environmental cleanup plan before work begins.",
+        date: "District approved Oct. 19, 2026",
+        sourceLabel: "West Volusia Beacon",
+        sourceUrl: "https://www.beacononlinenews.com/articles/news/city-designates-district-for-oak-terrace-formerly-beresford-reserve/",
+      },
+      {
+        name: "DeLand Reserve",
+        location: "210 N. Ridgewood Ave., near State Road 44",
+        status: "Up to 155 townhomes on about 20 acres in the city's transit-oriented area, about 1.6 miles from the SunRail station. Annexation, land use, and rezoning approved 5-0.",
+        date: "Approved Nov. 17, 2025",
+        sourceLabel: "City of DeLand planned development agreement",
+        sourceUrl: "https://www.deland.org/DocumentCenter/View/3226/DeLand-Reserve-PD-Agreement-PDF",
+      },
+      {
+        name: "Canopy Preserve",
+        location: "North of State Road 472, east of South Blue Lake Avenue",
+        status: "About 39 acres rezoned for Pulte Homes single-family homes and townhomes. Now selling.",
+        date: "Approved Nov. 17, 2025",
+        sourceLabel: "City of DeLand planned development agreement",
+        sourceUrl: "https://www.deland.org/DocumentCenter/View/3227/Canopy-Preserve-PD-Agreement-PDF",
+      },
+      {
+        name: "North Hill Villas",
+        location: "Northwest of North Hill Avenue and East Rich Avenue",
+        status: "Land use changed from low- to medium-density residential, then rezoned from single-family to a planned development.",
+        date: "Land use adopted Mar. 16, 2026",
+        sourceLabel: "City of DeLand Ordinance 2026-06",
+        sourceUrl: "https://www.deland.org/DocumentCenter/View/3331/2026-06-Amending-the-Comprehensive-Plan-by-changing-land-use-designation-of-the-northwest-of-the-intersection-of-N-Hill-Ave-and-E-Rich-Ave",
+      },
+      {
+        name: "Orange Camp Road widening, Segment 1",
+        location: "Woodland Boulevard (US 17-92) to Kirkaldry Court",
+        status: "Volusia County design project for divided lanes, a roundabout, bike lanes, and a shared-use path. Design firm selected; construction is not yet scheduled.",
+        date: "Design firm selected Oct. 2026",
+        sourceLabel: "Volusia County contract record",
+        sourceUrl: "https://civiciq.com/public-contract/volusia-county-fl-newkirk-engineering-inc-professional-services-2026-10-16",
+      },
     ],
   },
 ];
