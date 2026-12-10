@@ -95,7 +95,7 @@ export function ContactClient({ data }: { data: ContactPageData }) {
               </TextReveal>
             </h1>
             <FadeIn delay={0.5}>
-              <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-relaxed max-w-lg mt-8">
+              <p className="text-[18px] text-neutral-500 leading-relaxed max-w-lg mt-8">
                 {data.heroBody}
               </p>
             </FadeIn>
@@ -136,7 +136,7 @@ export function ContactClient({ data }: { data: ContactPageData }) {
                   <h3 className="font-[family-name:var(--font-playfair)] text-3xl lg:text-4xl leading-[1.1] text-charcoal mb-4">
                     {data.successHeading}
                   </h3>
-                  <p className="text-[16px] sm:text-[15px] text-neutral-500 max-w-md">
+                  <p className="text-[18px] text-neutral-500 max-w-md">
                     {data.successBody}
                   </p>
                 </motion.div>
@@ -257,7 +257,7 @@ export function ContactClient({ data }: { data: ContactPageData }) {
               <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(2rem,4vw,3rem)] leading-[1.15] tracking-[-0.02em] text-white mb-4">
                 {data.locationHeadline}
               </h2>
-              <p className="text-[16px] sm:text-[15px] text-white/70">
+              <p className="text-[18px] text-white/70">
                 {data.locationBody}
               </p>
             </div>

@@ -241,7 +241,7 @@ export function QuizClient({ data }: { data: QuizPageData }) {
                 <br />
                 <span className="italic">{data.introHeadingLine2}</span>
               </h1>
-              <p className="text-[16px] sm:text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8] max-w-md mx-auto mb-12">
+              <p className="text-[18px] text-neutral-500 leading-[1.8] max-w-md mx-auto mb-12">
                 {data.introBody}
               </p>
               <button
@@ -279,7 +279,7 @@ export function QuizClient({ data }: { data: QuizPageData }) {
                 <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.5rem,4vw,2.75rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-4">
                   {questions[step].heading}
                 </h2>
-                <p className="text-[16px] sm:text-[14px] text-neutral-400">
+                <p className="text-[18px] text-neutral-500">
                   {questions[step].subtext}
                 </p>
               </div>
@@ -339,7 +339,7 @@ export function QuizClient({ data }: { data: QuizPageData }) {
                 <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,4vw,3rem)] leading-[1.15] tracking-[-0.02em] text-white mb-4">
                   {data.resultsHeading}
                 </h2>
-                <p className="text-[16px] sm:text-[14px] text-white/50 max-w-md mx-auto">
+                <p className="text-[18px] text-white/60 max-w-md mx-auto">
                   {data.resultsBody}
                 </p>
               </div>
@@ -373,7 +373,7 @@ export function QuizClient({ data }: { data: QuizPageData }) {
                           <path d="M4 12L12 4M12 4H6M12 4v6" />
                         </svg>
                       </div>
-                      <p className="text-[15px] sm:text-[13px] text-white/50 leading-relaxed mb-4">
+                      <p className="text-[18px] sm:text-[13px] text-white/50 leading-relaxed mb-4">
                         {n.tagline}
                       </p>
                       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-white/30">
@@ -400,7 +400,7 @@ export function QuizClient({ data }: { data: QuizPageData }) {
                     <h3 className="font-[family-name:var(--font-playfair)] text-xl text-white mb-3">
                       {data.successHeading}
                     </h3>
-                    <p className="text-[16px] sm:text-[14px] text-white/50">
+                    <p className="text-[18px] text-white/60">
                       {data.successBody}
                     </p>
                   </div>
@@ -409,7 +409,7 @@ export function QuizClient({ data }: { data: QuizPageData }) {
                     <h3 className="font-[family-name:var(--font-playfair)] text-xl text-white mb-3">
                       {data.emailHeading}
                     </h3>
-                    <p className="text-[16px] sm:text-[14px] text-white/50 mb-8">
+                    <p className="text-[18px] text-white/60 mb-8">
                       {data.emailBody}
                     </p>
                     <form

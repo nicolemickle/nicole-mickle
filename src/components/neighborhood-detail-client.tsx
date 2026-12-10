@@ -243,7 +243,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
         <section className="pt-16 lg:pt-24">
           <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
             <FadeIn>
-              <p className="max-w-3xl text-[17px] sm:text-[18px] leading-[1.75] text-neutral-600">
+              <p className="max-w-3xl text-[18px] sm:text-[18px] leading-[1.75] text-neutral-600">
                 {content.intro}
               </p>
             </FadeIn>
@@ -307,7 +307,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
             <SlideIn direction="left" className="lg:col-span-6">
               <p className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 mb-5">The Lifestyle</p>
               {remainingLifestyle && (
-                <p className="text-[17px] text-neutral-500 leading-[1.9]">
+                <p className="text-[18px] text-neutral-500 leading-[1.9]">
                   {remainingLifestyle}
                 </p>
               )}
@@ -326,7 +326,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                         <span className="text-[11px] tracking-[0.2em] text-forest/50 font-medium shrink-0 mt-1">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <p className="text-[17px] text-neutral-600 leading-relaxed">
+                        <p className="text-[18px] text-neutral-600 leading-relaxed">
                           {h}
                         </p>
                       </li>
@@ -344,7 +344,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                   </p>
                   <ul className="space-y-3">
                     {n.bestFor.map((item) => (
-                      <li key={item} className="flex gap-3 text-[16px] text-neutral-600 leading-relaxed">
+                      <li key={item} className="flex gap-3 text-[18px] text-neutral-600 leading-relaxed">
                         <span className="w-1.5 h-1.5 rounded-full bg-forest shrink-0 mt-[7px]" />
                         {item}
                       </li>
@@ -357,7 +357,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                   </p>
                   <ul className="space-y-3">
                     {n.notIdealFor.map((item) => (
-                      <li key={item} className="flex gap-3 text-[16px] text-neutral-500 leading-relaxed">
+                      <li key={item} className="flex gap-3 text-[18px] text-neutral-500 leading-relaxed">
                         <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 shrink-0 mt-[7px]" />
                         {item}
                       </li>
@@ -387,7 +387,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                 </p>
               </div>
               <div className="lg:col-span-5 lg:col-start-8">
-                <p className="text-[16px] sm:text-[17px] lg:text-[18px] text-neutral-500 leading-[1.6]">
+                <p className="text-[18px] lg:text-[18px] text-neutral-500 leading-[1.6]">
                   What it costs to live in {n.name}, from entry-level to premium.
                 </p>
               </div>
@@ -404,7 +404,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                   <p className="font-[family-name:var(--font-playfair)] text-[clamp(1.15rem,1.8vw,1.5rem)] text-charcoal mb-4 min-h-[2lh]">
                     {seg.range}
                   </p>
-                  <p className="text-[16px] text-neutral-500 leading-relaxed">
+                  <p className="text-[18px] text-neutral-500 leading-relaxed">
                     {seg.description}
                   </p>
                 </article>
@@ -430,7 +430,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                   >
                     New Construction Homes in {n.name}
                   </h2>
-                  <p className="text-[17px] text-neutral-500 leading-[1.85] mb-8">
+                  <p className="text-[18px] text-neutral-500 leading-[1.85] mb-8">
                     {n.newConstruction.summary}
                   </p>
                   <p className="text-[10px] tracking-[0.25em] uppercase text-neutral-400 mb-3">Builders</p>
@@ -461,7 +461,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                     </p>
                     <ul className="space-y-0">
                       {n.newConstruction.communities.map((c) => (
-                        <li key={c} className="text-[16px] text-neutral-500 border-b border-neutral-200 py-3 last:border-b-0">
+                        <li key={c} className="text-[18px] text-neutral-500 border-b border-neutral-200 py-3 last:border-b-0">
                           {c}
                         </li>
                       ))}
@@ -472,7 +472,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
             ) : (
               <div className="max-w-3xl">
                 <div className="border-l-[3px] border-forest/20 pl-6">
-                  <p className="text-[17px] text-neutral-500 leading-[1.85]">
+                  <p className="text-[18px] text-neutral-500 leading-[1.85]">
                     {n.newConstruction.summary}
                   </p>
                 </div>
@@ -503,21 +503,21 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                   if (parts) {
                     return (
                       <li key={s} className="border-b border-white/10 py-4 first:pt-0">
-                        <p className="text-[17px] text-white/80 font-medium">{parts.name}</p>
-                        <p className="text-[15px] text-white/60 mt-0.5">{parts.detail}</p>
+                        <p className="text-[18px] text-white/80 font-medium">{parts.name}</p>
+                        <p className="text-[16px] text-white/60 mt-0.5">{parts.detail}</p>
                       </li>
                     );
                   }
                   if (parenMatch) {
                     return (
                       <li key={s} className="border-b border-white/10 py-4 first:pt-0">
-                        <p className="text-[17px] text-white/80 font-medium">{parenMatch[1]}</p>
-                        <p className="text-[15px] text-white/60 mt-0.5">{parenMatch[2]}</p>
+                        <p className="text-[18px] text-white/80 font-medium">{parenMatch[1]}</p>
+                        <p className="text-[16px] text-white/60 mt-0.5">{parenMatch[2]}</p>
                       </li>
                     );
                   }
                   return (
-                    <li key={s} className="text-[17px] text-white/60 border-b border-white/10 py-4 first:pt-0">
+                    <li key={s} className="text-[18px] text-white/60 border-b border-white/10 py-4 first:pt-0">
                       {s}
                     </li>
                   );
@@ -538,13 +538,13 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                   if (parts) {
                     return (
                       <li key={d} className="border-b border-white/10 py-4 first:pt-0">
-                        <p className="text-[17px] text-white/80 font-medium">{parts.name}</p>
-                        <p className="text-[15px] text-white/60 mt-0.5">{parts.detail}</p>
+                        <p className="text-[18px] text-white/80 font-medium">{parts.name}</p>
+                        <p className="text-[16px] text-white/60 mt-0.5">{parts.detail}</p>
                       </li>
                     );
                   }
                   return (
-                    <li key={d} className="text-[17px] text-white/60 border-b border-white/10 py-4 first:pt-0">
+                    <li key={d} className="text-[18px] text-white/60 border-b border-white/10 py-4 first:pt-0">
                       {d}
                     </li>
                   );
@@ -582,7 +582,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                     <p className="text-[clamp(1.25rem,2vw,1.75rem)] font-[family-name:var(--font-playfair)] text-forest/10 leading-none mb-3">
                       {String(i + 1).padStart(2, "0")}
                     </p>
-                    <p className="text-[17px] text-neutral-500 leading-[1.8]">
+                    <p className="text-[18px] text-neutral-500 leading-[1.8]">
                       {tip}
                     </p>
                   </StaggerChild>
@@ -614,8 +614,8 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                       <p className="text-[clamp(1.25rem,2vw,1.75rem)] font-[family-name:var(--font-playfair)] text-forest leading-none mb-3">
                         {h.year}
                       </p>
-                      <h3 className="text-[17px] font-medium text-charcoal mb-2">{h.title}</h3>
-                      <p className="text-[17px] text-neutral-500 leading-[1.8]">{h.text}</p>
+                      <h3 className="text-[18px] font-medium text-charcoal mb-2">{h.title}</h3>
+                      <p className="text-[18px] text-neutral-500 leading-[1.8]">{h.text}</p>
                     </StaggerChild>
                   ))}
                 </Stagger>
@@ -637,7 +637,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                 <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-6">
                   What&apos;s changing in {n.name}
                 </h2>
-                <p className="text-[17px] text-neutral-500 leading-[1.8]">
+                <p className="text-[18px] text-neutral-500 leading-[1.8]">
                   Approved and planned projects, with a link to the public record for each.
                 </p>
               </FadeIn>
@@ -654,15 +654,15 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                         ) : null}
                       </div>
                       {c.location ? (
-                        <p className="text-[15px] text-neutral-500 mb-3">{c.location}</p>
+                        <p className="text-[16px] text-neutral-500 mb-3">{c.location}</p>
                       ) : null}
-                      <p className="text-[17px] text-neutral-500 leading-[1.8]">{c.status}</p>
+                      <p className="text-[18px] text-neutral-500 leading-[1.8]">{c.status}</p>
                       {c.sourceUrl ? (
                         <a
                           href={c.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block mt-4 text-[15px] text-forest underline underline-offset-4 decoration-forest/30 hover:decoration-forest"
+                          className="inline-block mt-4 text-[16px] text-forest underline underline-offset-4 decoration-forest/30 hover:decoration-forest"
                         >
                           Source: {c.sourceLabel || "public record"}
                         </a>
@@ -726,7 +726,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                           <h3 className="font-[family-name:var(--font-playfair)] text-lg text-charcoal group-hover:text-forest transition-colors duration-300 mb-2 min-h-[2lh]">
                             {target.name}
                           </h3>
-                          <p className="text-[15px] text-neutral-500 leading-relaxed mb-6 line-clamp-2">
+                          <p className="text-[18px] text-neutral-500 leading-relaxed mb-6 line-clamp-2">
                             {target.tagline}
                           </p>
                         </>
@@ -750,7 +750,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                     <h3 className="font-[family-name:var(--font-playfair)] text-lg text-charcoal group-hover:text-forest transition-colors duration-300 mb-2 min-h-[2lh]">
                       {nb.name}
                     </h3>
-                    <p className="text-[15px] text-neutral-500 leading-relaxed mb-4 line-clamp-2">
+                    <p className="text-[18px] text-neutral-500 leading-relaxed mb-4 line-clamp-2">
                       {nb.tagline}
                     </p>
                     <span className="mt-auto text-[11px] tracking-[0.15em] uppercase text-forest opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -775,7 +775,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
             >
               Interested in {n.name}?
             </h2>
-            <p className="text-[17px] text-neutral-500 max-w-xl mx-auto mb-10">
+            <p className="text-[18px] text-neutral-500 max-w-xl mx-auto mb-10">
               I can tell you what it&apos;s really like to live here, what the market
               looks like right now, and whether it&apos;s the right fit for your lifestyle.
             </p>

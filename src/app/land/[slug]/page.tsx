@@ -131,7 +131,7 @@ export default async function LandDetailPage({ params }: Props) {
           <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
             <div>
               {l.summary ? (
-                <p className="text-[17px] leading-[1.75] text-neutral-700 whitespace-pre-line mb-10">
+                <p className="text-[18px] leading-[1.75] text-neutral-700 whitespace-pre-line mb-10">
                   {l.summary}
                 </p>
               ) : null}
@@ -140,7 +140,7 @@ export default async function LandDetailPage({ params }: Props) {
                   <h2 className="font-[family-name:var(--font-playfair)] text-[1.5rem] tracking-[-0.015em] text-charcoal mb-4">
                     Highlights
                   </h2>
-                  <ul className="grid gap-2 sm:grid-cols-2 text-[16px] text-neutral-700">
+                  <ul className="grid gap-2 sm:grid-cols-2 text-[18px] text-neutral-700">
                     {l.features.map((f, i) => (
                       <li key={i} className="flex gap-3">
                         <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-forest" />

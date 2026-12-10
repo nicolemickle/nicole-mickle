@@ -65,7 +65,7 @@ export default async function LandPage() {
             <h2 className="font-[family-name:var(--font-playfair)] text-[1.75rem] tracking-[-0.015em] text-charcoal mb-3">
               New lots are added as they come up
             </h2>
-            <p className="text-[16px] leading-[1.75] text-neutral-700 mb-7">
+            <p className="text-[18px] leading-[1.75] text-neutral-700 mb-7">
               Nothing is listed here at the moment, but land often moves before
               it is advertised. Tell Nicole where and how much you want to
               build and she will watch for it.

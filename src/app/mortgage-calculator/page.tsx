@@ -56,7 +56,7 @@ export default function MortgageCalculatorPage() {
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <div className="mt-16 max-w-3xl text-[16px] leading-[1.75] text-neutral-700 space-y-5">
+            <div className="mt-16 max-w-3xl text-[18px] leading-[1.75] text-neutral-700 space-y-5">
               <h2 className="font-[family-name:var(--font-playfair)] text-[1.75rem] tracking-[-0.015em] text-charcoal">
                 Costs people forget in Central Florida
               </h2>

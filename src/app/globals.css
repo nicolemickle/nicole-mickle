@@ -50,16 +50,10 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   position: relative;
 }
 
-@media (max-width: 640px) {
-  body {
-    font-size: 17px;
-  }
-
-}
 
 /* Subtle grain texture overlay */
 body::before {

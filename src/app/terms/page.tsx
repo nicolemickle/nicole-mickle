@@ -34,7 +34,7 @@ export default function TermsPage() {
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <div className="prose-content space-y-10 text-[16px] text-neutral-700 leading-[1.8]">
+          <div className="prose-content space-y-10 text-[18px] text-neutral-700 leading-[1.8]">
             <section>
               <p>
                 These Terms of Use govern your use of{" "}

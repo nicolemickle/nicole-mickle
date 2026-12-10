@@ -53,7 +53,7 @@ export function AboutClient({ data }: { data: AboutData }) {
                 {data.heroParagraphs.map((p, i) => (
                   <p
                     key={i}
-                    className={`text-[16px] sm:text-[15px] text-neutral-500 leading-[1.75]${
+                    className={`text-[18px] text-neutral-500 leading-[1.75]${
                       i < data.heroParagraphs.length - 1 ? " mb-6" : ""
                     }`}
                   >
@@ -102,7 +102,7 @@ export function AboutClient({ data }: { data: AboutData }) {
                   <h3 className="font-[family-name:var(--font-playfair)] text-xl lg:text-2xl text-white mb-4 min-h-[2lh]">
                     {m.title}
                   </h3>
-                  <p className="text-[15px] text-white/70 leading-[1.8]">
+                  <p className="text-[18px] text-white/70 leading-[1.8]">
                     {m.description}
                   </p>
                 </article>
@@ -160,7 +160,7 @@ export function AboutClient({ data }: { data: AboutData }) {
                 {data.discretionParagraphs.map((p, i) => (
                   <p
                     key={i}
-                    className={`text-[16px] sm:text-[15px] text-neutral-500 leading-[1.85]${
+                    className={`text-[18px] text-neutral-500 leading-[1.85]${
                       i < data.discretionParagraphs.length - 1 ? " mb-6" : ""
                     }`}
                   >

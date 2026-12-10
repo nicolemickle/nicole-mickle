@@ -101,7 +101,7 @@ export function BuilderHero({
               </TextReveal>
             </h1>
             <FadeIn delay={0.4}>
-              <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8] max-w-xl mt-8 mb-10">
+              <p className="text-[18px] text-neutral-500 leading-[1.8] max-w-xl mt-8 mb-10">
                 {intro}
               </p>
               <div className="flex flex-wrap gap-x-6 gap-y-3 items-center">
@@ -181,7 +181,7 @@ export function AreaGrid({
           <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-5">
             {headline}
           </h2>
-          <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8] max-w-2xl mb-14 lg:mb-20">
+          <p className="text-[18px] text-neutral-500 leading-[1.8] max-w-2xl mb-14 lg:mb-20">
             {lead}
           </p>
         </FadeIn>
@@ -195,7 +195,7 @@ export function AreaGrid({
                 <h3 className="font-[family-name:var(--font-playfair)] text-xl text-charcoal mb-3">
                   {area.name}
                 </h3>
-                <p className="text-[15px] text-neutral-500 leading-[1.8] mb-6">
+                <p className="text-[18px] text-neutral-500 leading-[1.8] mb-6">
                   {area.body}
                 </p>
                 <div className="mt-auto flex flex-col items-start gap-2">
@@ -250,13 +250,13 @@ export function RepresentationBand({
                   <h3 className="text-base font-medium text-white mb-3 min-h-[2lh]">
                     {cardTitle}
                   </h3>
-                  <p className="text-[15px] text-white/70 leading-[1.8]">{cardBody}</p>
+                  <p className="text-[18px] text-white/70 leading-[1.8]">{cardBody}</p>
                 </article>
                 <article className="flex flex-col h-full bg-white/5 border border-white/10 p-7 lg:p-8">
                   <h3 className="text-base font-medium text-white mb-3 min-h-[2lh]">
                     {REPRESENTATION_CARD.title}
                   </h3>
-                  <p className="text-[15px] text-white/70 leading-[1.8]">
+                  <p className="text-[18px] text-white/70 leading-[1.8]">
                     {REPRESENTATION_CARD.bodyBefore}
                     <Link
                       href={REPRESENTATION_CARD.link.href}
@@ -323,7 +323,7 @@ export function BuilderCta({
           <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(2rem,4vw,3rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-4">
             {headline}
           </h2>
-          <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8] mb-8">
+          <p className="text-[18px] text-neutral-500 leading-[1.8] mb-8">
             {body}
           </p>
           <Link

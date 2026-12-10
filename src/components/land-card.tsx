@@ -56,7 +56,7 @@ export function LandCard({ listing }: { listing: LandListingCard }) {
       <h3 className="font-[family-name:var(--font-playfair)] text-[1.3rem] leading-[1.3] text-charcoal group-hover:text-neutral-600 transition-colors">
         {listing.title}
       </h3>
-      <p className="mt-2 text-[15px] text-neutral-600">
+      <p className="mt-2 text-[18px] text-neutral-600">
         {[listing.price ? usd.format(listing.price) : null, acres]
           .filter(Boolean)
           .join("  /  ")}

@@ -176,7 +176,7 @@ export function HomeClient({ data, neighborhoods }: Props) {
             transition={{ duration: 1, delay: 0.9 }}
             className="mt-10"
           >
-            <p className="text-[16px] sm:text-[15px] text-white/70 leading-[1.8] max-w-lg mx-auto">
+            <p className="text-[18px] text-white/70 leading-[1.8] max-w-lg mx-auto">
               {data.heroTagline}
             </p>
           </motion.div>
@@ -265,7 +265,7 @@ export function HomeClient({ data, neighborhoods }: Props) {
                 {data.aboutParagraphs.map((p, i) => (
                   <p
                     key={i}
-                    className={`text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8] ${i < data.aboutParagraphs.length - 1 ? "mb-4" : "mb-8"}`}
+                    className={`text-[18px] text-neutral-500 leading-[1.8] ${i < data.aboutParagraphs.length - 1 ? "mb-4" : "mb-8"}`}
                   >
                     {p}
                   </p>
@@ -336,7 +336,7 @@ export function HomeClient({ data, neighborhoods }: Props) {
                   <h3 className="font-[family-name:var(--font-playfair)] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.2] text-charcoal group-hover:text-forest transition-colors duration-500 mb-4 min-h-[2lh]">
                     {item.title}
                   </h3>
-                  <p className="text-[15px] text-neutral-500 leading-[1.7] mb-8 line-clamp-4">
+                  <p className="text-[18px] text-neutral-500 leading-[1.7] mb-8 line-clamp-4">
                     {item.description}
                   </p>
                   <span className="mt-auto text-[12px] tracking-wide text-neutral-400 group-hover:text-forest transition-colors duration-300 flex items-center gap-2">
@@ -445,7 +445,7 @@ export function HomeClient({ data, neighborhoods }: Props) {
               >
                 <article className="flex flex-col h-full w-full bg-white border border-neutral-200 p-8 lg:p-10">
                   <blockquote className="flex flex-col h-full">
-                    <p className="text-[16px] sm:text-[15px] text-neutral-600 leading-[1.8] mb-6">
+                    <p className="text-[18px] text-neutral-600 leading-[1.8] mb-6">
                       &ldquo;{t.text}&rdquo;
                     </p>
                     <footer className="mt-auto pt-6 flex items-center gap-4">
@@ -492,7 +492,7 @@ export function HomeClient({ data, neighborhoods }: Props) {
               <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,4vw,3rem)] leading-[1.15] tracking-[-0.02em] text-white mb-4">
                 {data.quizCtaHeadline}
               </h2>
-              <p className="text-[16px] sm:text-[15px] text-white/60 leading-[1.8] mb-10">
+              <p className="text-[18px] text-white/60 leading-[1.8] mb-10">
                 {data.quizCtaBody}
               </p>
               <Link

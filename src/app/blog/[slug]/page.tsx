@@ -284,7 +284,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                           </svg>
                         </span>
                       </summary>
-                      <p className="mt-3 text-[16px] leading-relaxed text-neutral-600 whitespace-pre-line">
+                      <p className="mt-3 text-[18px] leading-relaxed text-neutral-600 whitespace-pre-line">
                         {item.answer}
                       </p>
                     </details>

@@ -51,7 +51,7 @@ export function AuthorBox({ author }: AuthorBoxProps) {
           ) : null}
 
           {author.bio ? (
-            <p className="text-[16px] leading-relaxed text-neutral-600 mt-4 max-w-2xl">
+            <p className="text-[18px] leading-relaxed text-neutral-600 mt-4 max-w-2xl">
               {author.bio}
             </p>
           ) : null}

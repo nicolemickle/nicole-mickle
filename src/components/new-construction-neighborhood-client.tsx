@@ -43,7 +43,7 @@ export function NewConstructionNeighborhoodClient({ neighborhood: n }: Props) {
               </h1>
             </div>
             <FadeIn delay={0.3} className="lg:col-span-5">
-              <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8]">
+              <p className="text-[18px] text-neutral-500 leading-[1.8]">
                 {n.newConstruction.summary}
               </p>
             </FadeIn>
@@ -156,19 +156,19 @@ export function NewConstructionNeighborhoodClient({ neighborhood: n }: Props) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
                   <article className="flex flex-col h-full bg-white/5 border border-white/10 p-7 lg:p-8">
                     <h3 className="text-base font-medium text-white mb-3 min-h-[2lh]">Builder pricing includes buyer representation</h3>
-                    <p className="text-[15px] text-white/70 leading-[1.8]">
+                    <p className="text-[18px] text-white/70 leading-[1.8]">
                       Builder pricing is designed to include buyer representation. The difference is whether you choose to have an experienced advocate protecting your interests and guiding your decisions throughout the process.
                     </p>
                   </article>
                   <article className="flex flex-col h-full bg-white/5 border border-white/10 p-7 lg:p-8">
                     <h3 className="text-base font-medium text-white mb-3 min-h-[2lh]">No surprises on compensation</h3>
-                    <p className="text-[15px] text-white/70 leading-[1.8]">
+                    <p className="text-[18px] text-white/70 leading-[1.8]">
                       Buyer agent compensation is negotiated and documented in writing upfront, per current real estate rules. With most builders, that compensation is structured into the standard transaction. We confirm the terms before you sign anything.
                     </p>
                   </article>
                   <article className="flex flex-col h-full bg-white/5 border border-white/10 p-7 lg:p-8 md:col-span-2">
                     <h3 className="text-base font-medium text-white mb-3 min-h-[2lh]">I know what&apos;s negotiable</h3>
-                    <p className="text-[15px] text-white/70 leading-[1.8]">
+                    <p className="text-[18px] text-white/70 leading-[1.8]">
                       Closing cost credits, upgrade packages, lot premiums, rate buydowns. I track which builders are running incentives in {n.name} right now.
                     </p>
                   </article>
@@ -190,7 +190,7 @@ export function NewConstructionNeighborhoodClient({ neighborhood: n }: Props) {
               <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.15] text-charcoal mb-6">
                 Living in {n.name}
               </h2>
-              <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8] mb-8">
+              <p className="text-[18px] text-neutral-500 leading-[1.8] mb-8">
                 {n.lifestyle}
               </p>
               <Link
@@ -239,7 +239,7 @@ export function NewConstructionNeighborhoodClient({ neighborhood: n }: Props) {
               <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(2rem,4vw,3rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-4">
                 Building in {n.name}?
               </h2>
-              <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8] mb-8">
+              <p className="text-[18px] text-neutral-500 leading-[1.8] mb-8">
                 I know which builders deliver quality, which upgrades add value,
                 and how to negotiate the best deal in {n.name}. Let&apos;s talk
                 about your build.
@@ -263,7 +263,7 @@ export function NewConstructionNeighborhoodClient({ neighborhood: n }: Props) {
                 <h3 className="font-[family-name:var(--font-playfair)] text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.2] text-charcoal mb-3">
                   Take the neighborhood quiz
                 </h3>
-                <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.7] mb-8">
+                <p className="text-[18px] text-neutral-500 leading-[1.7] mb-8">
                   Five questions. Two minutes. Find the right area for your
                   lifestyle, budget, and priorities.
                 </p>

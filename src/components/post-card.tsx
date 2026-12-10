@@ -64,7 +64,7 @@ export function PostCard({ post }: { post: PostListItem }) {
           </h2>
         </Link>
         {post.excerpt ? (
-          <p className="text-[16px] sm:text-[15px] leading-relaxed text-neutral-500 line-clamp-3">
+          <p className="text-[18px] leading-relaxed text-neutral-500 line-clamp-3">
             {decodeEntities(post.excerpt)}
           </p>
         ) : null}

@@ -111,7 +111,7 @@ const components: PortableTextComponents = {
   hardBreak: false,
   block: {
     normal: ({ children }) => (
-      <p className="text-[17px] leading-[1.75] text-neutral-700 mb-6">
+      <p className="text-[18px] leading-[1.75] text-neutral-700 mb-6">
         {children}
       </p>
     ),
@@ -138,12 +138,12 @@ const components: PortableTextComponents = {
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="mb-6 pl-5 space-y-2 text-[17px] leading-[1.75] text-neutral-700 list-disc marker:text-neutral-400">
+      <ul className="mb-6 pl-5 space-y-2 text-[18px] leading-[1.75] text-neutral-700 list-disc marker:text-neutral-400">
         {children}
       </ul>
     ),
     number: ({ children }) => (
-      <ol className="mb-6 pl-5 space-y-2 text-[17px] leading-[1.75] text-neutral-700 list-decimal marker:text-neutral-400">
+      <ol className="mb-6 pl-5 space-y-2 text-[18px] leading-[1.75] text-neutral-700 list-decimal marker:text-neutral-400">
         {children}
       </ol>
     ),

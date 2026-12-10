@@ -46,7 +46,7 @@ export function BuilderDetailClient({ builder }: { builder: BuilderPageContent }
               <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-6">
                 {builder.takeHeadline}
               </h2>
-              <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.85]">
+              <p className="text-[18px] text-neutral-500 leading-[1.85]">
                 {builder.takeLead}
               </p>
             </SlideIn>
@@ -64,7 +64,7 @@ export function BuilderDetailClient({ builder }: { builder: BuilderPageContent }
                           <span className="text-[11px] tracking-[0.15em] text-neutral-300 mt-1">
                             {String(i + 1).padStart(2, "0")}
                           </span>
-                          <span className="text-[15px] text-charcoal leading-[1.6]">
+                          <span className="text-[18px] text-charcoal leading-[1.6]">
                             {item}
                           </span>
                         </div>

@@ -39,7 +39,7 @@ export function BuildersHubClient() {
             <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-5">
               {hub.typesHeadline}
             </h2>
-            <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-[1.8] max-w-2xl mb-14 lg:mb-20">
+            <p className="text-[18px] text-neutral-500 leading-[1.8] max-w-2xl mb-14 lg:mb-20">
               {hub.typesLead}
             </p>
           </FadeIn>
@@ -60,7 +60,7 @@ export function BuildersHubClient() {
                 <h3 className="font-[family-name:var(--font-playfair)] text-2xl text-charcoal mb-3">
                   {group.title}
                 </h3>
-                <p className="text-[15px] text-neutral-500 leading-[1.8] mb-8">
+                <p className="text-[18px] text-neutral-500 leading-[1.8] mb-8">
                   {group.description}
                 </p>
                 <Stagger

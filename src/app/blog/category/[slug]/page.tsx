@@ -139,7 +139,7 @@ export default async function CategoryPage({
               {category.title}
             </h1>
             {category.description ? (
-              <p className="text-[16px] sm:text-[15px] text-neutral-500 leading-relaxed max-w-lg mx-auto">
+              <p className="text-[18px] text-neutral-500 leading-relaxed max-w-lg mx-auto">
                 {category.description}
               </p>
             ) : null}
@@ -151,7 +151,7 @@ export default async function CategoryPage({
       <section className="pb-24 lg:pb-32">
         <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
           {posts.length === 0 ? (
-            <p className="text-center text-[15px] text-neutral-500 py-24">
+            <p className="text-center text-[18px] text-neutral-500 py-24">
               No posts in this category yet.
             </p>
           ) : (
