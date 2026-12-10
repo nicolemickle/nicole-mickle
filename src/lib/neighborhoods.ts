@@ -1360,6 +1360,7 @@ export const neighborhoods: Neighborhood[] = [
   {
     slug: "deland",
     name: "DeLand",
+    image: "/images/neighborhoods/deland.jpg",
     searchUrl: "https://www.iorlandorealestate.com/deland/",
     tagline: "A historic university town with its own downtown and a growing edge",
     description:
