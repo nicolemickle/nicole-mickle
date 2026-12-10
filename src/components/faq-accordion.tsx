@@ -39,7 +39,7 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
               </svg>
             </span>
           </summary>
-          <p className="mt-3 text-[16px] leading-relaxed text-neutral-600 whitespace-pre-line">
+          <p className="mt-3 text-[17px] leading-relaxed text-neutral-600 whitespace-pre-line">
             {item.answer}
           </p>
         </details>
