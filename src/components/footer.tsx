@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { FooterCtaLine } from "./footer-cta-line";
+
 export function Footer() {
   return (
     <footer data-site-footer>
@@ -13,8 +15,7 @@ export function Footer() {
               <span className="italic"> Orlando home?</span>
             </h2>
             <p className="text-[18px] text-neutral-500 leading-relaxed mb-10 max-w-md mx-auto">
-              Whether you&apos;re relocating from across the country or exploring
-              new construction, let&apos;s find the right place for you.
+              <FooterCtaLine />
             </p>
             <Link
               href="/contact"

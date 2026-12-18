@@ -13,6 +13,8 @@ export const homePage = defineType({
   groups: [
     { name: "hero", title: "Hero", default: true },
     { name: "positioning", title: "Positioning banner" },
+    { name: "help", title: "How I help" },
+    { name: "process", title: "How it works" },
     { name: "about", title: "About block" },
     { name: "audiences", title: "Three audiences" },
     { name: "neighborhoods", title: "Neighborhoods explorer" },
@@ -31,6 +33,51 @@ export const homePage = defineType({
     defineField({ name: "heroSecondaryCtaLabel", title: "Secondary CTA label", description: "Links to iorlandorealestate.com.", type: "string", group: "hero", initialValue: "Search homes", validation: (r) => r.max(40) }),
     // Positioning
     defineField({ name: "positioningText", title: "Positioning banner text", description: "One line, shown below the hero in small caps.", type: "string", group: "positioning", validation: (r) => r.required().max(120) }),
+    // How I help
+    defineField({ name: "helpEyebrow", title: "Eyebrow", description: "Leave blank to use the built-in text.", type: "string", group: "help", validation: (r) => r.max(40) }),
+    defineField({ name: "helpHeadline", title: "Headline", description: "Leave blank to use the built-in text.", type: "string", group: "help", validation: (r) => r.max(80) }),
+    defineField({ name: "helpIntro", title: "Intro paragraph", description: "Leave blank to use the built-in text.", type: "text", rows: 3, group: "help", validation: (r) => r.max(300) }),
+    defineField({
+      name: "helpItems",
+      title: "Ways I help",
+      description: "Five short benefits work best. Leave blank to use the built-in text.",
+      type: "array",
+      group: "help",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "title", type: "string", validation: (r) => r.required().max(80) },
+            { name: "description", type: "text", rows: 3, validation: (r) => r.required().max(300) },
+          ],
+          preview: { select: { title: "title", subtitle: "description" } },
+        },
+      ],
+      validation: (r) => r.max(6),
+    }),
+    defineField({ name: "helpQuoteText", title: "Client quote (no quotation marks)", description: "Leave blank to use the built-in text.", type: "string", group: "help", validation: (r) => r.max(200) }),
+    defineField({ name: "helpQuoteAuthor", title: "Quote — client name", description: "Leave blank to use the built-in text.", type: "string", group: "help", validation: (r) => r.max(80) }),
+    defineField({ name: "helpQuoteContext", title: "Quote — client context", description: "Leave blank to use the built-in text.", type: "string", group: "help", validation: (r) => r.max(120) }),
+    // How it works
+    defineField({ name: "processHeadline", title: "Section headline", description: "Leave blank to use the built-in text.", type: "string", group: "process", validation: (r) => r.max(80) }),
+    defineField({
+      name: "processSteps",
+      title: "Steps",
+      description: "Numbered automatically, up to five. Leave blank to use the built-in text.",
+      type: "array",
+      group: "process",
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "title", type: "string", validation: (r) => r.required().max(80) },
+            { name: "description", type: "text", rows: 3, validation: (r) => r.max(300) },
+          ],
+          preview: { select: { title: "title", subtitle: "description" } },
+        },
+      ],
+      validation: (r) => r.max(5),
+    }),
     // About
     defineField({ name: "aboutEyebrow", title: "About — eyebrow", type: "string", group: "about", initialValue: "About Nicole", validation: (r) => r.max(40) }),
     defineField({ name: "aboutHeadlineLine1", title: "About headline — line 1", type: "string", group: "about", validation: (r) => r.required().max(80) }),

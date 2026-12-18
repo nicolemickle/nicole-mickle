@@ -29,6 +29,15 @@ export type HomePageData = {
   heroPrimaryCtaLabel: string;
   heroSecondaryCtaLabel: string;
   positioningText: string;
+  helpEyebrow: string;
+  helpHeadline: string;
+  helpIntro: string;
+  helpItems: { title: string; description: string }[];
+  helpQuoteText: string;
+  helpQuoteAuthor: string;
+  helpQuoteContext: string;
+  processHeadline: string;
+  processSteps: { title: string; description?: string | null }[];
   aboutEyebrow: string;
   aboutHeadlineLine1: string;
   aboutHeadlineLine2: string;
@@ -238,6 +247,91 @@ export function HomeClient({ data, neighborhoods }: Props) {
         </div>
       </section>
 
+      {/* ── How I help ── */}
+      <section className="py-20 lg:py-36">
+        <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+            <FadeIn className="lg:col-span-5">
+              <p className="text-[10px] tracking-[0.35em] uppercase text-neutral-500 mb-6">
+                {data.helpEyebrow}
+              </p>
+              <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-8">
+                {data.helpHeadline}
+              </h2>
+              <p className="text-[18px] text-neutral-500 leading-[1.8]">
+                {data.helpIntro}
+              </p>
+              <figure className="mt-10 pt-10 border-t border-neutral-200">
+                <blockquote className="font-[family-name:var(--font-playfair)] italic text-[22px] leading-[1.4] text-charcoal">
+                  &ldquo;{data.helpQuoteText}&rdquo;
+                </blockquote>
+                <figcaption className="mt-5 flex items-center gap-4">
+                  <span className="w-8 h-[1px] bg-forest/30 shrink-0" aria-hidden="true" />
+                  <span>
+                    <span className="block text-[13px] font-medium text-charcoal">
+                      {data.helpQuoteAuthor}
+                    </span>
+                    <span className="block text-[12px] text-neutral-500 mt-0.5">
+                      {data.helpQuoteContext}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            </FadeIn>
+            <div className="lg:col-span-6 lg:col-start-7 border-t border-neutral-200">
+              {data.helpItems.map((item) => (
+                <FadeIn key={item.title}>
+                  <div className="py-7 lg:py-8 border-b border-neutral-200">
+                    <h3 className="font-[family-name:var(--font-playfair)] text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.25] text-charcoal mb-3">
+                      {item.title}
+                    </h3>
+                    <p className="text-[18px] text-neutral-500 leading-[1.7]">
+                      {item.description}
+                    </p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── How it works ── */}
+      <section className="py-16 lg:py-24 bg-cream">
+        <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
+          <FadeIn>
+            <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-10 lg:mb-14">
+              {data.processHeadline}
+            </h2>
+            <ol className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10">
+              {data.processSteps.map((step, i) => (
+                <li
+                  key={step.title}
+                  className="flex gap-5 lg:block border-t border-forest/20 pt-6"
+                >
+                  <span
+                    className="block shrink-0 w-8 lg:w-auto lg:mb-4 font-[family-name:var(--font-playfair)] text-2xl leading-none text-forest"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-[18px] font-medium leading-[1.4] text-charcoal">
+                      {step.title}
+                    </h3>
+                    {step.description && (
+                      <p className="text-[16px] text-neutral-600 leading-[1.6] mt-2">
+                        {step.description}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* ── Nicole + Intro ── */}
       <section className="py-20 lg:py-44">
         <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
@@ -336,7 +430,7 @@ export function HomeClient({ data, neighborhoods }: Props) {
                   <h3 className="font-[family-name:var(--font-playfair)] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.2] text-charcoal group-hover:text-forest transition-colors duration-500 mb-4 min-h-[2lh]">
                     {item.title}
                   </h3>
-                  <p className="text-[18px] text-neutral-500 leading-[1.7] mb-8 line-clamp-4">
+                  <p className="text-[18px] text-neutral-500 leading-[1.7] mb-8">
                     {item.description}
                   </p>
                   <span className="mt-auto text-[12px] tracking-wide text-neutral-400 group-hover:text-forest transition-colors duration-300 flex items-center gap-2">

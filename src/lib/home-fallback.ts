@@ -8,6 +8,48 @@ export const homeFallback: HomePageData = {
   heroPrimaryCtaLabel: "Let's talk",
   heroSecondaryCtaLabel: "Search homes",
   positioningText: "Orlando relocation & new construction, done thoughtfully",
+  helpEyebrow: "Peace in the process",
+  helpHeadline: "What I take off your plate when you move to Orlando",
+  helpIntro:
+    "Buying a home from another state is a lot to carry, especially with a job change or a lease running out. Here's the part you can hand to me.",
+  helpItems: [
+    {
+      title: "Eyes on the ground",
+      description:
+        "I tour homes and model homes for you, and we can go live on FaceTime when the signal allows. I'll tell you what the photos leave out, like road noise or how hot the back patio gets at 4 p.m.",
+    },
+    {
+      title: "Someone watching the build",
+      description:
+        "With new construction, I follow your home through each phase, so questions get raised while the walls are still open.",
+    },
+    {
+      title: "Fewer surprises before closing",
+      description:
+        "I've worked in mortgages, closings, and sales, so I know where a purchase tends to get stuck. I flag it early, while there's still time to fix it.",
+    },
+    {
+      title: "Help closing from a distance",
+      description:
+        "If you can't be here to sign, I'll help coordinate a remote closing with the title company.",
+    },
+    {
+      title: "One person to call",
+      description:
+        "You'll have my number from our first conversation until you have the keys.",
+    },
+  ],
+  helpQuoteText: "She is a great communicator.",
+  helpQuoteAuthor: "Xiaolu Li",
+  helpQuoteContext: "Relocated from Bethesda, MD",
+  processHeadline: "How it works",
+  processSteps: [
+    { title: "We talk", description: "Your timeline, your commute, your must-haves." },
+    { title: "You get a neighborhood short list", description: "Built around what you told me." },
+    { title: "We tour together, or I go for you" },
+    { title: "We go over your offer or builder contract together", description: "Before you sign." },
+    { title: "You close", description: "Here or from a distance." },
+  ],
   aboutEyebrow: "About Nicole",
   aboutHeadlineLine1: "Three decades of Orlando,",
   aboutHeadlineLine2: "from the inside out",
