@@ -7,6 +7,7 @@ import {
   neighborhoods as codeNeighborhoods,
   type DevelopmentUpdate,
   type HistoryEvent,
+  type ListingSpotlight,
   type Neighborhood,
 } from "./neighborhoods";
 import {
@@ -28,7 +29,8 @@ import type { FaqEntry } from "@/components/faq-accordion";
 
 const neighborhoodPagesQuery = defineQuery(`*[_type == "neighborhoodPage" && defined(slug)]{
   slug, name, tagline, description, priceRange, searchUrl, lifestyleTags, highlights,
-  lifestyle, bestFor, notIdealFor, commute, schools, dining, localTips,
+  lifestyle, pullQuote, pullQuoteAttribution, bestFor, notIdealFor, commute, schools, dining, localTips, parks,
+  listing{show, eyebrow, headline, body, details, imageAlt, primaryLabel, primaryHref, secondaryLabel, secondaryHref, "imageUrl": image.asset->url},
   priceSegments[]{label, range, description},
   newConstruction{summary, builders, communities},
   h1Lead, h1Display, intro,
@@ -56,6 +58,10 @@ type SanityNeighborhood = {
   schools?: string[] | null;
   dining?: string[] | null;
   localTips?: string[] | null;
+  pullQuote?: string | null;
+  pullQuoteAttribution?: string | null;
+  parks?: string[] | null;
+  listing?: SanityListing | null;
   priceSegments?: Neighborhood["priceSegments"] | null;
   newConstruction?: Partial<Neighborhood["newConstruction"]> | null;
   h1Lead?: string | null;
@@ -68,6 +74,44 @@ type SanityNeighborhood = {
   heroImageUrl?: string | null;
   galleryImages?: { src?: string | null; alt?: string | null }[] | null;
 };
+
+type SanityListing = {
+  show?: boolean | null;
+  eyebrow?: string | null;
+  headline?: string | null;
+  body?: string | null;
+  details?: string | null;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
+  primaryLabel?: string | null;
+  primaryHref?: string | null;
+  secondaryLabel?: string | null;
+  secondaryHref?: string | null;
+};
+
+function optional(value: string | null | undefined): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+function button(label: string | null | undefined, href: string | null | undefined) {
+  const l = optional(label);
+  const h = optional(href);
+  return l && h ? { label: l, href: h } : undefined;
+}
+
+/** Only a listing that is switched on and has a headline reaches the page. */
+function listing(s: SanityListing | null | undefined, name: string): ListingSpotlight | undefined {
+  if (!s?.show || !optional(s.headline)) return undefined;
+  return {
+    eyebrow: optional(s.eyebrow) ?? `Coming Soon in ${name}`,
+    headline: s.headline!.trim(),
+    body: optional(s.body) ?? "",
+    details: optional(s.details) ?? "",
+    image: s.imageUrl ? { src: sized(s.imageUrl, 1600), alt: optional(s.imageAlt) ?? s.headline!.trim() } : undefined,
+    primary: button(s.primaryLabel, s.primaryHref),
+    secondary: button(s.secondaryLabel, s.secondaryHref),
+  };
+}
 
 function text(value: string | null | undefined, fallback: string): string {
   return typeof value === "string" && value.trim() ? value : fallback;
@@ -120,6 +164,10 @@ function mergeNeighborhood(code: Neighborhood, s: SanityNeighborhood | undefined
       disney: text(s.commute?.disney, code.commute.disney),
     },
     localTips: list(s.localTips, code.localTips),
+    pullQuote: optional(s.pullQuote) ?? code.pullQuote,
+    pullQuoteAttribution: optional(s.pullQuoteAttribution) ?? code.pullQuoteAttribution,
+    parks: list(s.parks, code.parks ?? []),
+    listing: listing(s.listing, text(s.name, code.name)) ?? code.listing,
     history: list(
       (s.history ?? [])
         .filter((h) => h?.year?.trim() && h?.title?.trim() && h?.text?.trim())

@@ -56,6 +56,23 @@ export interface Neighborhood {
   history?: HistoryEvent[];
   /** Optional "What's changing" section. Leave out to hide it. */
   changes?: DevelopmentUpdate[];
+  /** Pull quote above The Lifestyle. Falls back to the first sentence of `lifestyle`. */
+  pullQuote?: string;
+  pullQuoteAttribution?: string;
+  /** Optional Parks & Recreation section. Leave out to hide it. */
+  parks?: string[];
+  /** Optional Coming Soon / Just Listed block after Price Points. */
+  listing?: ListingSpotlight;
+}
+
+export interface ListingSpotlight {
+  eyebrow: string;
+  headline: string;
+  body: string;
+  details: string;
+  image?: { src: string; alt: string };
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
 }
 
 export const neighborhoods: Neighborhood[] = [

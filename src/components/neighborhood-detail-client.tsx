@@ -18,6 +18,20 @@ function splitOnDash(text: string): { name: string; detail: string } | null {
   return { name: text.slice(0, idx), detail: text.slice(idx + 3) };
 }
 
+// Abbreviations whose period doesn't end a sentence ("Dr. Phillips", "St. Cloud").
+const ABBREVIATIONS = /(?:^|\s)(?:Dr|St|Mt|Ft|Mr|Mrs|Ms|Jr|Sr|vs|No|Ave|Blvd|Rd|approx|U\.S)\.$/;
+
+/** First sentence of a paragraph, ignoring periods in common abbreviations. */
+function firstSentence(text: string): string {
+  const re = /[.!?](?=\s)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    const head = text.slice(0, m.index + 1);
+    if (!ABBREVIATIONS.test(head)) return head;
+  }
+  return text;
+}
+
 interface Props {
   neighborhood: Neighborhood;
   related: Neighborhood[];
@@ -30,8 +44,12 @@ interface Props {
 
 export function NeighborhoodDetailClient({ neighborhood: n, related, content, allNeighborhoods }: Props) {
   const neighborhoods = allNeighborhoods ?? codeNeighborhoods;
-  const pullQuote = n.lifestyle.split(/(?<=\.)\s/)[0];
-  const remainingLifestyle = n.lifestyle.slice(pullQuote.length).trim();
+  const pullQuote = n.pullQuote ?? firstSentence(n.lifestyle);
+  // With its own quote the whole Lifestyle paragraph shows; otherwise the
+  // first sentence moved up into the quote, so the paragraph starts after it.
+  const remainingLifestyle = n.pullQuote ? n.lifestyle : n.lifestyle.slice(pullQuote.length).trim();
+  const priceCols =
+    n.priceSegments.length >= 4 ? "md:grid-cols-2 lg:grid-cols-4" : n.priceSegments.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
 
   const containerRef = useRef<HTMLDivElement>(null);
   const heroImageRef = useRef<HTMLDivElement>(null);
@@ -299,6 +317,11 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
                   )
                 )}
               </p>
+              {n.pullQuoteAttribution ? (
+                <p className="mt-6 text-[13px] tracking-wide text-neutral-500">
+                  {n.pullQuoteAttribution}
+                </p>
+              ) : null}
             </div>
           </div>
 
@@ -393,7 +416,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
               </div>
             </div>
           </FadeIn>
-          <Stagger className="grid md:grid-cols-3 gap-[1px] bg-neutral-200">
+          <Stagger className={`grid ${priceCols} gap-[1px] bg-neutral-200`}>
             {n.priceSegments.map((seg, i) => (
               <StaggerChild key={seg.label} className="flex bg-neutral-200">
                 <article className="flex flex-col h-full w-full bg-white p-8 lg:p-10">
@@ -413,6 +436,65 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
           </Stagger>
         </div>
       </section>
+
+      {/* Listing spotlight (optional, from Studio > Listing spotlight) */}
+      {n.listing ? (
+        <section className="pb-20 lg:pb-32">
+          <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
+            <FadeIn>
+              <div className={`grid ${n.listing.image ? "lg:grid-cols-12" : ""} border border-warm-200/60 bg-linen`}>
+                {n.listing.image ? (
+                  <div className="relative lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:min-h-[28rem] overflow-hidden">
+                    <Image
+                      src={n.listing.image.src}
+                      alt={n.listing.image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 45vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : null}
+                <div className={`${n.listing.image ? "lg:col-span-6" : "max-w-3xl"} p-8 lg:p-14 flex flex-col justify-center`}>
+                  <p className="text-[10px] tracking-[0.3em] uppercase text-forest mb-5">
+                    {n.listing.eyebrow}
+                  </p>
+                  <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.5rem,2.5vw,2.25rem)] leading-[1.15] tracking-[-0.02em] text-charcoal mb-6">
+                    {n.listing.headline}
+                  </h2>
+                  {n.listing.body ? (
+                    <p className="text-[18px] text-neutral-500 leading-[1.8] mb-6">{n.listing.body}</p>
+                  ) : null}
+                  {n.listing.details ? (
+                    <p className="text-[13px] tracking-wide text-neutral-600 border-t border-warm-200/60 pt-5 mb-8">
+                      {n.listing.details}
+                    </p>
+                  ) : null}
+                  {n.listing.primary || n.listing.secondary ? (
+                    <div className="flex flex-wrap items-center gap-6">
+                      {n.listing.primary ? (
+                        <Link
+                          href={n.listing.primary.href}
+                          className="inline-flex items-center bg-forest px-6 py-3 text-[13px] tracking-wide font-medium text-white hover:bg-forest-light transition-colors duration-300"
+                        >
+                          {n.listing.primary.label}
+                        </Link>
+                      ) : null}
+                      {n.listing.secondary ? (
+                        <Link
+                          href={n.listing.secondary.href}
+                          className="text-[13px] tracking-wide font-medium text-forest border-b border-forest pb-0.5 hover:border-forest-light hover:text-forest-light transition-all duration-300"
+                        >
+                          {n.listing.secondary.label}
+                        </Link>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+      ) : null}
 
       {/* New Construction */}
       <section className="py-20 lg:py-32 border-t border-neutral-100">
@@ -554,6 +636,43 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
           </div>
         </div>
       </section>
+
+      {/* Parks & Recreation (optional, from Studio > Schools, dining, tips) */}
+      {n.parks && n.parks.length > 0 ? (
+        <section className="py-20 lg:py-32 border-b border-neutral-100">
+          <div className="max-w-[90rem] mx-auto px-6 lg:px-12">
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+              <FadeIn className="lg:col-span-4">
+                <p className="text-[10px] tracking-[0.35em] uppercase text-neutral-400 mb-5">
+                  Parks &amp; Recreation
+                </p>
+                <h2 className="font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] text-charcoal">
+                  Getting outside in {n.name}
+                </h2>
+              </FadeIn>
+              <div className="lg:col-span-7 lg:col-start-6">
+                <ul className="space-y-0">
+                  {n.parks.map((p) => {
+                    const parts = splitOnDash(p);
+                    return (
+                      <li key={p} className="border-b border-neutral-200 py-5 first:pt-0">
+                        {parts ? (
+                          <>
+                            <p className="text-[18px] text-charcoal font-medium">{parts.name}</p>
+                            <p className="text-[16px] text-neutral-500 mt-0.5">{parts.detail}</p>
+                          </>
+                        ) : (
+                          <p className="text-[18px] text-neutral-600">{p}</p>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Nicole's Local Tips */}
       <section className="py-20 lg:py-32">
@@ -710,7 +829,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
             // Editorially chosen destinations. The card keeps the name and
             // tagline; the descriptive anchor phrase replaces the decorative
             // "View guide" so the link text itself carries the keyword.
-            <Stagger className="grid md:grid-cols-3 gap-[1px] bg-neutral-200">
+            <Stagger className={`grid ${priceCols} gap-[1px] bg-neutral-200`}>
               {content.relatedLinks.map((link) => {
                 const target = neighborhoods.find(
                   (nb) => `/neighborhoods/${nb.slug}` === link.href,
@@ -740,7 +859,7 @@ export function NeighborhoodDetailClient({ neighborhood: n, related, content, al
               })}
             </Stagger>
           ) : (
-            <Stagger className="grid md:grid-cols-3 gap-[1px] bg-neutral-200">
+            <Stagger className={`grid ${priceCols} gap-[1px] bg-neutral-200`}>
               {related.map((nb) => (
                 <StaggerChild key={nb.slug} className="flex">
                   <Link
